@@ -14,6 +14,10 @@ bootflow_list=$syna_chip_name/bootflow.list
 bootflow_features=$(get_feature_list "$bootflow_list")
 
 printf '%s\n' "$bootflow_features" | while IFS= read -r line; do
+  if [ "$syna_flash_type" = "NAND" ] && [ "$line" != "bootflow	AB			n" ]; then
+    echo "Skip $line for NAND"
+    continue
+  fi
   set -- "$1" "$2" $line
   build_and_install_bootflow_feature "$@"
 done

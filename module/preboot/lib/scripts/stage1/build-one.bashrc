@@ -89,6 +89,34 @@ fi
 if [ "x${opt_board_memory_multiple}" != "x" ]; then
   cmd_args="${cmd_args} --board-memory-multiple=${opt_board_memory_multiple}"
 fi
+if [ "${CONFIG_PREBOOT_DDR_4_SLOT}" = "y" ]; then
+  cmd_args="${cmd_args} --ddr-4-slot=${CONFIG_PREBOOT_DDR_4_SLOT}"
+  for slot_index in 0 1 2 3; do
+    case "${slot_index}" in
+      0)
+        slot_type=${CONFIG_PREBOOT_DDR_SLOT0_TYPE:-${opt_ddr_type}}
+        slot_speed=${CONFIG_PREBOOT_DDR_SLOT0_SPEED:-${opt_board_memory_speed}}
+        slot_variant=${CONFIG_PREBOOT_DDR_SLOT0_VARIANT:-${opt_board_memory_variant}}
+        ;;
+      1)
+        slot_type=${CONFIG_PREBOOT_DDR_SLOT1_TYPE:-${opt_ddr_type}}
+        slot_speed=${CONFIG_PREBOOT_DDR_SLOT1_SPEED:-${opt_board_memory_speed}}
+        slot_variant=${CONFIG_PREBOOT_DDR_SLOT1_VARIANT:-${opt_board_memory_variant}}
+        ;;
+      2)
+        slot_type=${CONFIG_PREBOOT_DDR_SLOT2_TYPE:-${opt_ddr_type}}
+        slot_speed=${CONFIG_PREBOOT_DDR_SLOT2_SPEED:-${opt_board_memory_speed}}
+        slot_variant=${CONFIG_PREBOOT_DDR_SLOT2_VARIANT:-${opt_board_memory_variant}}
+        ;;
+      3)
+        slot_type=${CONFIG_PREBOOT_DDR_SLOT3_TYPE:-${opt_ddr_type}}
+        slot_speed=${CONFIG_PREBOOT_DDR_SLOT3_SPEED:-${opt_board_memory_speed}}
+        slot_variant=${CONFIG_PREBOOT_DDR_SLOT3_VARIANT:-${opt_board_memory_variant}}
+        ;;
+    esac
+    cmd_args="${cmd_args} --ddr-slot${slot_index}=${slot_type}:${slot_speed}:${slot_variant}"
+  done
+fi
 cmd_args="${cmd_args} --build-sysinit=${preboot_build_sysinit} --build-scs-data-param=${preboot_build_sysinit}"
 cmd_args="${cmd_args} --build-miniloader=${preboot_build_miniloader}"
 

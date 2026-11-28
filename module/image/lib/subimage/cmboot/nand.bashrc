@@ -26,7 +26,6 @@ generate_cmboot_subimg() {
     params="$params -i SMGR -d ${outfile_sysmgr_subimg}"
   else
     echo "no sysmgr found!!!"
-    exit 1
   fi
 
   echo "######$params"

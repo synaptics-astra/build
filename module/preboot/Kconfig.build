@@ -38,6 +38,79 @@ config PREBOOT_MEMORY_MULTIPLE
 	bool "multiple version of memory param table"
 	default n
 
+config PREBOOT_DDR_4_SLOT
+	bool "Configure four DDR strap slots independently"
+	depends on GENX_ENABLE
+	depends on PREBOOT_PROFILE = "generic" && !PREBOOT_MEMORY_MULTIPLE
+	default n
+	help
+		Pack slots 0 through 3 in strap order, each padded to 8 KiB.
+		All slots share PREBOOT_MEMORY_SIZE. Slot values default to
+		the global DDR type, speed and variant.
+		Requires chip firmware supporting this four-slot SCS layout.
+		Non-GenX builds (including Gen2) are not supported. Preboot
+		build rejects a forced setting when GENX_ENABLE is disabled.
+		Applies to source builds in both stage 1 and stage 2 when enabled.
+		Stage 2 builds only the hwinit feature matching the global DDR
+		type, size, speed and variant instead of the full DDR matrix.
+		Leave disabled to retain the legacy DDR table layout.
+
+if PREBOOT_DDR_4_SLOT
+
+config PREBOOT_DDR_SLOT0_TYPE
+	string "Slot 0 DDR type"
+	default PREBOOT_DDR_TYPE
+
+config PREBOOT_DDR_SLOT0_SPEED
+	int "Slot 0 memory speed"
+	range 1 10000
+	default PREBOOT_MEMORY_SPEED
+
+config PREBOOT_DDR_SLOT0_VARIANT
+	string "Slot 0 memory variant"
+	default PREBOOT_MEMORY_VARIANT
+
+config PREBOOT_DDR_SLOT1_TYPE
+	string "Slot 1 DDR type"
+	default PREBOOT_DDR_TYPE
+
+config PREBOOT_DDR_SLOT1_SPEED
+	int "Slot 1 memory speed"
+	range 1 10000
+	default PREBOOT_MEMORY_SPEED
+
+config PREBOOT_DDR_SLOT1_VARIANT
+	string "Slot 1 memory variant"
+	default PREBOOT_MEMORY_VARIANT
+
+config PREBOOT_DDR_SLOT2_TYPE
+	string "Slot 2 DDR type"
+	default PREBOOT_DDR_TYPE
+
+config PREBOOT_DDR_SLOT2_SPEED
+	int "Slot 2 memory speed"
+	range 1 10000
+	default PREBOOT_MEMORY_SPEED
+
+config PREBOOT_DDR_SLOT2_VARIANT
+	string "Slot 2 memory variant"
+	default PREBOOT_MEMORY_VARIANT
+
+config PREBOOT_DDR_SLOT3_TYPE
+	string "Slot 3 DDR type"
+	default PREBOOT_DDR_TYPE
+
+config PREBOOT_DDR_SLOT3_SPEED
+	int "Slot 3 memory speed"
+	range 1 10000
+	default PREBOOT_MEMORY_SPEED
+
+config PREBOOT_DDR_SLOT3_VARIANT
+	string "Slot 3 memory variant"
+	default PREBOOT_MEMORY_VARIANT
+
+endif
+
 config PREBOOT_DDR_PHY_FW
 	bool "ddr phy fw"
 	default n

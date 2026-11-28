@@ -88,6 +88,14 @@ config POWER
         bool "Synaptics Power measure tool"
         default n
 
+config BTD
+        bool "Synaptics btd bluetooth stack"
+        default n
+
+config UIM
+        bool "User Interface Module"
+        default n
+
 config SYNA_COMPOSITOR
 	bool "Synaptics syna-compositor"
 	default n

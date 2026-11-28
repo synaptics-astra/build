@@ -11,6 +11,11 @@ else
   cmd2run="${cmd2run} --page-size=${nand_param_page_size}"
   cmd2run="${cmd2run} --block-size=${nand_param_block_size}"
   cmd2run="${cmd2run} --ecc-strength=${nand_param_ecc_strength}"
+  if [ "is${CONFIG_NAND_RANDOMIZER}" = "isy" ]; then
+    cmd2run="${cmd2run} --nand-scrambler-en=1"
+  else
+    cmd2run="${cmd2run} --nand-scrambler-en=0"
+  fi
   cmd2run="${cmd2run} --nand-blk-num=$[${nand_param_boot_part_size}/${nand_param_block_size}]"
 fi
 

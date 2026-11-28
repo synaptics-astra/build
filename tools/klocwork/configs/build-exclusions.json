@@ -1,0 +1,183 @@
+{
+  "COMMON_CLK_DSPG": {
+    "reason": "Legacy DVF clock support is not compatible with the four ARM64 scan platforms or Linux 6.12.",
+    "evidence": "clk/dspg/clk-gate.c uses the removed five-argument of_property_for_each_u32 API; clk-eth.c and clk-usb.c require missing DVF bindings."
+  },
+  "MFD_DSPG_DVF9A": {
+    "reason": "DVF9A hardware support requires headers absent from this kernel checkout.",
+    "evidence": "mfd/dvf9a-core.c and dependent regulator/touchscreen sources require linux/mfd/dvf9a.h."
+  },
+  "DSPG": {
+    "reason": "The legacy DSPG staging subsystem targets DVF hardware rather than these four ARM64 platforms.",
+    "evidence": "staging/dspg/Kconfig and its DVF101/DVF99 peripheral definitions."
+  },
+  "SPI_DSPG_DMW": {
+    "reason": "DMW96 SPI is a legacy DVF controller and forces an unavailable architecture-specific DMA dependency.",
+    "evidence": "spi/Kconfig selects DVF_GDMAC, whose direct dependency is ARCH_DVF101 or ARCH_DVF."
+  },
+  "SPI_DSPG_DCX": {
+    "reason": "DCX81 SPI belongs to the legacy DSPG platform.",
+    "evidence": "spi/Kconfig identifies this as the DSP Group DCX81 controller."
+  },
+  "MMC_DW_DSPG": {
+    "reason": "The legacy DSPG MMC extension requires a header not available at its include path.",
+    "evidence": "mmc/host/dw_mmc-dspg.c includes dw_mmc.h from an older driver layout."
+  },
+  "USB_MUSB_FDRC": {
+    "reason": "This copy of MUSB is the legacy DSPG DVF99 controller and needs unavailable platform headers.",
+    "evidence": "usb/musb_fdrc/Kconfig identifies DSPG DVF99; musb_core.h includes mach/hardware.h."
+  },
+  "SYNA_AS370_CLK": {
+    "reason": "Old AS370 clock topology is outside the four scan platforms.",
+    "evidence": "clk/berlin/as370-clks.c calls the current berlin clock helpers with an obsolete four-argument signature."
+  },
+  "SYNA_MYNA_CLK": {
+    "reason": "Old Myna clock topology is not Myna2.",
+    "evidence": "clk/berlin/myna-clks.c calls the current berlin clock helpers with an obsolete four-argument signature."
+  },
+  "DWMAC_DVF": {
+    "reason": "Legacy DVF Ethernet extension has unavailable private headers.",
+    "evidence": "net/ethernet/stmicro/stmmac/dwmac-dvf.c includes stmmac.h from an unavailable driver layout."
+  },
+  "MTD_DSPG_QSPIC": {
+    "reason": "Legacy DSPG QSPI driver has an obsolete platform remove callback.",
+    "evidence": "mtd/devices/dspg-qspic.c supplies an int remove callback to the Linux 6.12 void interface."
+  },
+  "MTD_NAND_DSPG": {
+    "reason": "Legacy DSPG NAND requires unavailable platform definitions.",
+    "evidence": "mtd/nand/raw/dspg_nfc.c includes the missing linux/ccu.h."
+  },
+  "SERIAL_DSPG_UART": {
+    "reason": "Legacy DSPG UART requires a different architecture.",
+    "evidence": "tty/serial/dspg-uart.c includes unavailable mach/hardware.h."
+  },
+  "SERIAL_DSPG_TDM_UART": {
+    "reason": "Legacy DSPG TDM UART requires unavailable old architecture headers.",
+    "evidence": "tty/serial/dspg-tdm-uart.c includes asm/sizes.h."
+  },
+  "RTC_DRV_DSPG": {
+    "reason": "Legacy DSPG RTC has an incompatible remove callback.",
+    "evidence": "rtc/rtc-dspg.c supplies an int remove callback to the Linux 6.12 void interface."
+  },
+  "TOUCHSCREEN_FT7421": {
+    "reason": "The legacy touchscreen source needs missing firmware and API updates.",
+    "evidence": "input/touchscreen/ft7421 requires FT8606_Pramboot_V0.6_20150304.i and has obsolete I2C/remove and class_create interfaces."
+  },
+  "SYNA_MC_DFC": {
+    "reason": "The optional memory-controller helper requires an unavailable header.",
+    "evidence": "soc/berlin/modules/mc/mc_dfc.c includes linux/mc_dfc.h."
+  },
+  "BERLIN_HRX": {
+    "reason": "The older HDMI receive driver is incompatible with current declarations/platform register sets.",
+    "evidence": "soc/berlin/modules/hrx/drv_hrx.c fails missing-prototypes under its Werror; hrx_audio.c also references unavailable registers on some profiles."
+  },
+  "SND_SOC_BERLIN_I2S_DAI": {
+    "profiles": [
+      "dolphin",
+      "platypus"
+    ],
+    "reason": "This I2S variant references registers not defined for these SoCs.",
+    "evidence": "sound/soc/syna/i2s_dai.c and aud_clk.c reference unavailable AIO_I2S_APRKT_OFF and pause/resume register definitions."
+  },
+  "SND_SOC_BERLIN_HDMI": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This HDMI DAI variant references unavailable platform definitions.",
+    "evidence": "sound/soc/syna/hdmi_outdai.c fails on AIO register references on Myna2 and on missing vpp_priv.h on SL261x."
+  },
+  "SND_SOC_BERLIN_HDMI_RX": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This HDMI RX DAI variant references unavailable platform definitions.",
+    "evidence": "sound/soc/syna/hdmi_indai.c fails on AIO register references on Myna2 and on missing vpp_priv.h on SL261x."
+  },
+  "BERLIN_AOUT": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "The AOUT Makefile only supplies firmware headers for other AVIO variants.",
+    "evidence": "soc/berlin/modules/aout/Makefile omits Myna2/Klamath fw_inc paths; drv_aout.c cannot find avioDhub.h."
+  },
+  "SYNAPTICS_HRX_V4L2": {
+    "profiles": [
+      "myna2",
+      "platypus",
+      "sl261x"
+    ],
+    "reason": "This HDMI receiver build supplies firmware headers only for Dolphin.",
+    "evidence": "hrx-v4l2/Makefile gates fw_inc on AVIO_DOLPHIN/AVIO_DOLPHIN_A0; other profiles cannot find avio.h."
+  },
+  "SYNA_FBDEV": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "The optional framebuffer helper has incomplete platform include-path handling.",
+    "evidence": "video/syna/source/fb.c cannot find avio_type.h on Myna2 or vpp_priv.h on SL261x."
+  },
+  "SND_SOC_BERLIN_SEC": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This audio interface requires AIO helpers absent from the selected platform implementation.",
+    "evidence": "sound/soc/syna uses aio_set_slave_mode; the selected avio/aio platform objects do not define these helpers (native modpost and nm checks)."
+  },
+  "SND_SOC_BERLIN_MIC1": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This audio interface requires AIO helpers absent from the selected platform implementation.",
+    "evidence": "sound/soc/syna uses aio_set_fsync, aio_set_mic_intlmode, aio_set_mic_mm_mode, aio_set_pdmmicsel; the selected avio/aio platform objects do not define these helpers (native modpost and nm checks)."
+  },
+  "SND_SOC_BERLIN_MIC2": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This audio interface requires AIO helpers absent from the selected platform implementation.",
+    "evidence": "sound/soc/syna uses aio_set_slave_mode; the selected avio/aio platform objects do not define these helpers (native modpost and nm checks)."
+  },
+  "SND_SOC_BERLIN_MIC6": {
+    "profiles": [
+      "myna2",
+      "sl261x",
+      "platypus"
+    ],
+    "reason": "This audio interface requires AIO helpers absent from the selected platform implementation.",
+    "evidence": "sound/soc/syna uses aio_earc_i2s_frord_sel, aio_earc_src_sel; the selected avio/aio platform objects do not define these helpers (native modpost and nm checks)."
+  },
+  "SND_SOC_BERLIN_SPDIFI": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This audio interface requires AIO helpers absent from the selected platform implementation.",
+    "evidence": "sound/soc/syna uses aio_spdifi_*; the selected avio/aio platform objects do not define these helpers (native modpost and nm checks)."
+  },
+  "SND_SOC_BERLIN_I2S_16CH": {
+    "profiles": [
+      "myna2",
+      "sl261x"
+    ],
+    "reason": "This audio interface requires AIO helpers absent from the selected platform implementation.",
+    "evidence": "sound/soc/syna uses aio_set_fsync, aio_set_mic_mm_mode, aio_set_pdmmicsel, aio_set_slave_mode; the selected avio/aio platform objects do not define these helpers (native modpost and nm checks)."
+  },
+  "MTD_NAND_CADENCE": {
+    "profiles": [
+      "sl261x"
+    ],
+    "reason": "This Synaptics Kconfig declaration has no Synaptics object target; requesting it pulls in an upstream NAND controller absent from the product configuration.",
+    "evidence": "mtd/nand/Kconfig declares MTD_NAND_CADENCE, but mtd/nand/Makefile only traverses raw/ and its Makefile only builds DSPG NAND. The upstream cadence-nand-controller.ko fails modpost without MTD_RAW_NAND."
+  },
+  "PHY_BERLIN_SATA": {
+    "reason": "SATA is unsupported on all current chips and excluded from the Klocwork testing plan.",
+    "evidence": "Platform scope decision, 2026-10-20; the shared PHY_BERLIN_SATA symbol builds the upstream and Synaptics Berlin SATA PHY copies."
+  }
+}

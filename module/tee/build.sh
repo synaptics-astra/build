@@ -40,25 +40,39 @@ else
 	TEE_CLIENT_BUILD_DIR="${module_topdir}/tee/client_api/build"
 	TEE_DAEMON="${module_topdir}/tee/bin/tee_daemon"
 fi
-if [ "is${CONFIG_ATF}" = "isy" ]; then
-  source ${module_build_topdir}/script/atf.rc
-fi
+
 if [ "is${CONFIG_OPTEE_OS}" = "isy" ]; then
-  source ${module_build_topdir}/script/optee_os.rc
+	. ${module_build_topdir}/script/optee_os.rc
 fi
+
+if [ "is${CONFIG_ATF}" = "isy" ]; then
+  . ${module_build_topdir}/script/atf.rc
+fi
+
 ### step 1: client lib ###
 if [ x${CONFIG_RUNTIME_OE}${CONFIG_RUNTIME_OE64}${CONFIG_RUNTIME_RDK}${CONFIG_RDK_SYS} = x ]; then
   if [ $clean -eq 1 ]; then
-    make -C ${TEE_CLIENT_BUILD_DIR} clean
+    if [ "is${CONFIG_OPTEE}" = "isy" ]; then
+      for cmake_build in optee-client-cmake-project optee-examples-cmake optee-test-cmake; do
+        cmake_dir="${topdir}/out/${CONFIG_PRODUCT_NAME}/build/tee/optee/${cmake_build}"
+        if [ -f "${cmake_dir}/CMakeCache.txt" ]; then
+          cmake --build "${cmake_dir}" --target clean
+        fi
+      done
+    else
+      make -C ${TEE_CLIENT_BUILD_DIR} clean
+    fi
     exit 0
   fi
 
   . ${module_build_topdir}/script/${TEE_CLIENT}.rc
 
   # install to rootfs
-  mkdir -p ${out_dir_rootfs}/usr/lib
-  cp -av ${opt_client_outdir_intermediate}/libteec.* ${out_dir_rootfs}/usr/lib/
-  cp -av ${opt_client_outdir_intermediate}/libteec.* ${opt_build_sysroot}/usr/lib/
+  if [ "is${CONFIG_OPTEE}" != "isy" ]; then
+    mkdir -p ${out_dir_rootfs}/usr/lib
+    cp -av ${opt_client_outdir_intermediate}/libteec.* ${out_dir_rootfs}/usr/lib/
+    cp -av ${opt_client_outdir_intermediate}/libteec.* ${opt_build_sysroot}/usr/lib/
+  fi
 elif [ x${CONFIG_RDK_SYS} = x ];then
   if [ $clean -eq 1 ]; then
     [ -d ${module_topdir}/builddir ] && rm -rf ${module_topdir}/builddir

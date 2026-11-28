@@ -1,0 +1,1466 @@
+{
+  "schema_version": 1,
+  "purpose": "Periodic local compiler capture profiles. Historical build and reload evidence is retained; configuration_update identifies snapshots awaiting refreshed validation. Analyzer and runtime validation are separate.",
+  "toolchains": {
+    "mainline-gcc": {
+      "cross_compile": "toolchain/aarch64/gcc-arm-aarch64-linux-gnu-15.2.1/bin/aarch64-none-linux-gnu-"
+    },
+    "android-clang": {
+      "llvm": "1",
+      "cc": "clang",
+      "cross_compile": "aarch64-linux-gnu-",
+      "path": [
+        "toolchain/rust/linux-x86/1.83.0/bin",
+        "toolchain/clang/linux-x86/clang-r547379/bin"
+      ],
+      "libclang_path": "toolchain/clang/linux-x86/clang-r547379/lib"
+    }
+  },
+  "profiles": [
+    {
+      "id": "mainline-dolphin",
+      "group": "coverage",
+      "family": "mainline",
+      "platform": "dolphin",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "dolphin_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/dolphin_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/dolphin_klocwork_defconfig",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "y",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "y",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "y",
+        "BERLIN_OVP": "y",
+        "BERLIN_OVP_V4L2": "m",
+        "SYNA_ISP": "m",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y",
+        "PHY_BERLIN_SATA": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "fd4c4490ec0e5ad2a22a97d054bd0b22841c89ab971a5e64378ec56bd327863e",
+        "exported_defconfig_sha256": "542bc79bbd9af3745ba4cd266adedc09505ae8f944c7f0e49af579d329bbb832",
+        "reloaded_config_sha256": "fd4c4490ec0e5ad2a22a97d054bd0b22841c89ab971a5e64378ec56bd327863e",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 603,
+        "native_objects": 603,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ],
+          "bcmdhd103": [
+            "pcie"
+          ],
+          "bcmdhd591": [
+            "pcie"
+          ]
+        }
+      },
+      "source_defconfig_sha256": "45eb719a84b799444ea86eaa746fd36344baf0558f55b700a93f85f0fccfa422",
+      "config_overrides": {
+        "PHY_BERLIN_SATA": "n"
+      },
+      "configuration_update": {
+        "date": "2026-10-20",
+        "reason": "Remove unsupported SATA from the current-chip testing plan.",
+        "exported_defconfig_sha256": "44dd6f1eb59a58275326908549a0fc071758954aacb93773fea9d05fbf7dc32e",
+        "validation_status": "Pending fresh build and defconfig reload; validation records describe the earlier snapshot with SATA enabled."
+      }
+    },
+    {
+      "id": "mainline-platypus",
+      "group": "coverage",
+      "family": "mainline",
+      "platform": "platypus",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "platypus_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/platypus_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/platypus_klocwork_defconfig",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "y",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "y",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "y",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "y",
+        "BERLIN_OVP": "y",
+        "BERLIN_OVP_V4L2": "m",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y",
+        "PHY_BERLIN_SATA": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "4b02260860bf791d65455de89525b6f614d29e24a4a4c7a96ffe11e400ff062e",
+        "exported_defconfig_sha256": "958eac72f8207208f21d53a17548013650a67c35df1667df6c6c697f31965ba6",
+        "reloaded_config_sha256": "4b02260860bf791d65455de89525b6f614d29e24a4a4c7a96ffe11e400ff062e",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 455,
+        "native_objects": 455,
+        "wireless_capture_buses": {
+          "bcmdhd103": [
+            "pcie"
+          ],
+          "bcmdhd361": [
+            "pcie"
+          ]
+        }
+      },
+      "source_defconfig_sha256": "93da3cb629be73620702eb6f67824915b05f26eec83764d3b7820f5cc6afbc3f",
+      "config_overrides": {
+        "PHY_BERLIN_SATA": "n"
+      },
+      "configuration_update": {
+        "date": "2026-10-20",
+        "reason": "Remove unsupported SATA from the current-chip testing plan.",
+        "exported_defconfig_sha256": "0ee7d7bb7dc0f0384df7dfe31a687ed60ed14224ddf0a52875a4bf22c8258508",
+        "validation_status": "Pending fresh build and defconfig reload; validation records describe the earlier snapshot with SATA enabled."
+      }
+    },
+    {
+      "id": "mainline-myna2",
+      "group": "coverage",
+      "family": "mainline",
+      "platform": "myna2",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "myna2_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/myna2_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/myna2_klocwork_defconfig",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "y",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "y",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "y",
+        "BERLIN_OVP": "m",
+        "BERLIN_OVP_V4L2": "m",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y",
+        "INPUT_FORCEMUTE": "m",
+        "BERLIN_SCRD": "m",
+        "SYNAPTICS_BT_DEVICE": "m",
+        "SND_SOC_DRT": "m",
+        "SND_SOC_DCLASS": "m",
+        "SND_SOC_PTRACK": "m",
+        "GPIO_RESET_CONTROLLER": "m",
+        "TOUCHSCREEN_FT5X06": "m",
+        "PHY_BERLIN_SATA": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "84eb624c49d9156d107044fc2275d87bcb1023de"
+        },
+        "source_status": {
+          "kernel": "",
+          "drivers": " M input/touchscreen/ft5x06/ft5x06_ts.c\n M soc/berlin/modules/rogue_ws/src/gpu_tz.c\n M soc/berlin/modules/tsp/tsp_ca_tzd.c\n"
+        },
+        "config_sha256": "14a5f3b840c076dcb7d4eb51eb979292b4ab25a530fcf9c7bc53867ae1a9d37c",
+        "exported_defconfig_sha256": "56ac75dcf8ba43dac6aa9ed6fc2aa5c01684160a32206c4f97ebb47b93852df4",
+        "reloaded_config_sha256": "14a5f3b840c076dcb7d4eb51eb979292b4ab25a530fcf9c7bc53867ae1a9d37c",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 575,
+        "native_objects": 575,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "sdio"
+          ],
+          "bcmdhd103": [
+            "sdio"
+          ],
+          "bcmdhd361": [
+            "sdio"
+          ],
+          "bcmdhd591": [
+            "sdio"
+          ]
+        },
+        "source_patch_sha256": "0e98cc3a81d3bb5ba3b7c58e6755f21bd9c18c5e65fe7ad731836d8806248786",
+        "required_source_file_sha256": {
+          "input/misc/forcemute.c": "8d427825a2820870d41908196d40af1cd2f0d89ad59f1d8989a0fac77e78025a",
+          "soc/berlin/modules/smartcard/scrd.c": "1fa77791a7e12a31b34d8a359a067835e469f1e510b136b3940be4b9c1370d3f",
+          "soc/berlin/modules/bluetooth/bt_device.c": "1d00d73872a5a96470e474a96f575dc4a02b8aae0f37071d0ded73aba3f252ab",
+          "sound/soc/syna/drt.c": "82d25efd6a81f20d57efc6a7ba4e9b094c79c8d68dde8ba7f2025eec74d1ae52",
+          "sound/soc/syna/dclass.c": "163ddc52d8baa941ecfe1e91d8dcc76801bb6294842f5a637df6fd1425c69ae9",
+          "sound/soc/syna/ptrack.c": "0c3ed17744b14f1620e18e5b3ff906c7b94d552883099f96e43de4672abd2424",
+          "sound/soc/syna/inc/ptrack.h": "fd6d343e095eab9d84772c3b19073ffdb909ee9276807c57bfe4cc8209fa9a9f",
+          "reset/gpio-reset.c": "ba12f0c11bc1d490a71c347e142600ead8da52d66a06c5c604543872f6f788c7",
+          "input/touchscreen/ft5x06/ft5x06_ts.c": "cd7a56d14ef76d8355e24d48b5d102e4767cb15f52a584d7cdbeaf38b3e8f74b"
+        },
+        "evidence": "2026-10-16-peripheral-options/ft5x06-fixed-v3/mainline-myna2-ft5x06"
+      },
+      "source_defconfig_sha256": "d26e0f310a4f100316987ff85ef2b73e37091b83538a8a8e48c6b36479ed2a12",
+      "config_overrides": {
+        "INPUT_FORCEMUTE": "m",
+        "BERLIN_SCRD": "m",
+        "SYNAPTICS_BT_DEVICE": "m",
+        "SND_SOC_DRT": "m",
+        "SND_SOC_DCLASS": "m",
+        "SND_SOC_PTRACK": "m",
+        "GPIO_RESET_CONTROLLER": "m",
+        "TOUCHSCREEN_FT5X06": "m",
+        "PHY_BERLIN_SATA": "n"
+      },
+      "source_prerequisite": "Requires the force-mute, smartcard, Bluetooth, DRT/DClass, Ptrack, GPIO reset and FT5X06 compatibility fixes; validated worktree file hashes are recorded.",
+      "required_driver_change_ids": [
+        "I979a7d801fe1b3bfc3883d270d823a73ddaa9172",
+        "I2cec4c37430f6cc431b46a250700bffc5aa0511b",
+        "I64ec636cc5a1acf14ff2153a21cf5d9ac6e27db3",
+        "If16eade70aefc1756eff8f8a8c007169be89848f",
+        "I11733473afaabc0892b4b6786c5fd9476df28924",
+        "I326e4fff76332a96852858bd3a8e31d7de1cf442",
+        "I36a1bde53bb725e99edda921988ccfb505a93b44",
+        "I3d141e619a8198715bc9db74890555aa01fb5c2f"
+      ],
+      "configuration_update": {
+        "date": "2026-10-20",
+        "reason": "Remove unsupported SATA from the current-chip testing plan.",
+        "exported_defconfig_sha256": "a13b57782630287a5e52b486a76276478f9f99b9f55003d4d04928e55c5c1f6b",
+        "validation_status": "Pending fresh build and defconfig reload; validation records describe the earlier snapshot with SATA enabled."
+      }
+    },
+    {
+      "id": "mainline-sl261x",
+      "group": "coverage",
+      "family": "mainline",
+      "platform": "sl261x",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "sl261x_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/sl261x_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/sl261x_klocwork_defconfig",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "y",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "y",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "y",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "y",
+        "BERLIN_OVP": "m",
+        "BERLIN_OVP_V4L2": "m",
+        "SYNA_ISP": "m",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y",
+        "PHY_BERLIN_SATA": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "8a964cce1365fc0b5bbbb3251a327ddf5d75455a3f340c43cd8cbdb350df62b6",
+        "exported_defconfig_sha256": "8144c24200f4c9d55e4b4ed4bbf255bd71d39b9f80b86509e33d86166222c055",
+        "reloaded_config_sha256": "8a964cce1365fc0b5bbbb3251a327ddf5d75455a3f340c43cd8cbdb350df62b6",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 547,
+        "native_objects": 547,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "sdio"
+          ],
+          "bcmdhd103": [
+            "sdio"
+          ],
+          "bcmdhd361": [
+            "sdio"
+          ],
+          "bcmdhd591": [
+            "sdio"
+          ]
+        }
+      },
+      "source_defconfig_sha256": "814939f28e69a758ec10ac96db8b7bf74a450514d989ac280929871a481bac15",
+      "config_overrides": {
+        "PHY_BERLIN_SATA": "n"
+      },
+      "configuration_update": {
+        "date": "2026-10-20",
+        "reason": "Remove unsupported SATA from the current-chip testing plan.",
+        "exported_defconfig_sha256": "f169c4b18b4f68f8966944f43ba933feb0327fab29d7a59db78a02f229b7ebff",
+        "validation_status": "Pending fresh build and defconfig reload; validation records describe the earlier snapshot with SATA enabled."
+      }
+    },
+    {
+      "id": "android-dolphin",
+      "group": "coverage",
+      "family": "android",
+      "platform": "dolphin",
+      "kernel": "linux_6_12/android",
+      "source_defconfig": "dolphin_a0_b_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/android/dolphin_a0_b_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/android/dolphin_a0_b_klocwork_defconfig",
+      "toolchain": "android-clang",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "n",
+        "BERLIN_TZD": "m",
+        "BERLIN_AVIO": "m",
+        "AVIO_DOLPHIN_A0": "y",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "m",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "m",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "m",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "m",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "b4d8258506f8eb5824446a6c0f70a3ed1db32dac",
+          "drivers": "16f46a4d781eff4f0f467e3813e6ad28481419bd"
+        },
+        "config_sha256": "585155de99aabc7c9d367179e94f8365d655ea2cbc9661a5eff881e9c12472fc",
+        "exported_defconfig_sha256": "3f9a731717273f19b4f4a9e62675e71b828ebf7807a2faf8993f2acf79103d3b",
+        "reloaded_config_sha256": "585155de99aabc7c9d367179e94f8365d655ea2cbc9661a5eff881e9c12472fc",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 337,
+        "native_objects": 337,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ]
+        },
+        "historical_make_debug": "Not explicit in original capture command; effective value unrecorded"
+      },
+      "source_defconfig_sha256": "1ad59dab7fa842cb5bef98a0bb0f43b5de4d5ae72390a8f61d5e9879de48bee7",
+      "expected_capture_with_explicit_debug_empty": 330
+    },
+    {
+      "id": "android-platypus",
+      "group": "coverage",
+      "family": "android",
+      "platform": "platypus",
+      "kernel": "linux_6_12/android",
+      "source_defconfig": "platypus_b_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/android/platypus_b_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/android/platypus_b_klocwork_defconfig",
+      "toolchain": "android-clang",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "n",
+        "BERLIN_TZD": "m",
+        "BERLIN_AVIO": "m",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "y",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "m",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "m",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "m",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "b4d8258506f8eb5824446a6c0f70a3ed1db32dac",
+          "drivers": "16f46a4d781eff4f0f467e3813e6ad28481419bd"
+        },
+        "config_sha256": "294f8fc38f50aef679d1c12f73b91a1aaeff099f5748b4284cf73a7680c00485",
+        "exported_defconfig_sha256": "e1c4198db3e830dec871c708c2609271bc25a25e629da2806124622965de860a",
+        "reloaded_config_sha256": "294f8fc38f50aef679d1c12f73b91a1aaeff099f5748b4284cf73a7680c00485",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 331,
+        "native_objects": 331,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ]
+        },
+        "historical_make_debug": "Not explicit in original capture command; effective value unrecorded"
+      },
+      "source_defconfig_sha256": "4210a04d15069f02dd3f0ba3c93488bcf6480a473caee8592c488fa39e479e85",
+      "expected_capture_with_explicit_debug_empty": 324
+    },
+    {
+      "id": "android-sl261x",
+      "group": "coverage",
+      "family": "android",
+      "platform": "sl261x",
+      "kernel": "linux_6_12/android",
+      "source_defconfig": "sl261x_b_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/android/sl261x_b_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/android/sl261x_b_klocwork_defconfig",
+      "toolchain": "android-clang",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "n",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "n",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "y",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "m",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "b4d8258506f8eb5824446a6c0f70a3ed1db32dac",
+          "drivers": "16f46a4d781eff4f0f467e3813e6ad28481419bd"
+        },
+        "config_sha256": "605497f602a699080286875ba40827390e4320bf42a6248f008f84f6d9b375be",
+        "exported_defconfig_sha256": "d43077a4f660dcdeebc065eee96a5b460b4563a271fe0ce843b30d4a493b932f",
+        "reloaded_config_sha256": "605497f602a699080286875ba40827390e4320bf42a6248f008f84f6d9b375be",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 77,
+        "native_objects": 77,
+        "wireless_capture_buses": {
+          "bcmdhd361": [
+            "sdio"
+          ]
+        }
+      },
+      "source_defconfig_sha256": "eaccce3bb922c4ef9b92c0657c845b06b1b4b9062758462b66058b0d0bd81baa"
+    },
+    {
+      "id": "mainline-dolphin-core",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "dolphin",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "dolphin_core_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/dolphin_core_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/dolphin_core_klocwork_defconfig",
+      "source_defconfig_sha256": "46545b45c2de1e8b958e655530f69d34a17fb2064fadbd8199073e264439da5d",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "n",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "n",
+        "SYNC_FILE": "n",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "28edc3461c360fb8509e8b11afdb54f77771f8af0ae31ce9de031efd5512460d",
+        "exported_defconfig_sha256": "46545b45c2de1e8b958e655530f69d34a17fb2064fadbd8199073e264439da5d",
+        "reloaded_config_sha256": "28edc3461c360fb8509e8b11afdb54f77771f8af0ae31ce9de031efd5512460d",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 200,
+        "native_objects": 200,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ],
+          "bcmdhd103": [
+            "pcie"
+          ],
+          "bcmdhd591": [
+            "pcie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-platypus-core",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "platypus",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "platypus_core_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/platypus_core_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/platypus_core_klocwork_defconfig",
+      "source_defconfig_sha256": "92f04d07d9a3c9574525fd38f25a6b1ab81c44ca8937ab3794f66ac9cbf893e1",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "n",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "n",
+        "SYNC_FILE": "n",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "c8547519b57cdd9625af5b3db81d626c3da8e4159a4a3cb97da985075e57221c",
+        "exported_defconfig_sha256": "92f04d07d9a3c9574525fd38f25a6b1ab81c44ca8937ab3794f66ac9cbf893e1",
+        "reloaded_config_sha256": "c8547519b57cdd9625af5b3db81d626c3da8e4159a4a3cb97da985075e57221c",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 202,
+        "native_objects": 202,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ],
+          "bcmdhd103": [
+            "pcie"
+          ],
+          "bcmdhd591": [
+            "pcie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-myna2-core",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "myna2",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "myna2_core_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/myna2_core_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/myna2_core_klocwork_defconfig",
+      "source_defconfig_sha256": "8856c966d70137d3c49d42420f0f18e2bd6e3d0486a14455ce51a2d970f08810",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "n",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "n",
+        "PCI_MSI": "n",
+        "DMABUF_HEAPS_EXTRA": "n",
+        "SYNC_FILE": "n",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "9a3312c81058b1b2ec08d2a790c171acba962d28da7cde919689a58e73d984a2",
+        "exported_defconfig_sha256": "8856c966d70137d3c49d42420f0f18e2bd6e3d0486a14455ce51a2d970f08810",
+        "reloaded_config_sha256": "9a3312c81058b1b2ec08d2a790c171acba962d28da7cde919689a58e73d984a2",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 254,
+        "native_objects": 254,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "sdio"
+          ],
+          "bcmdhd103": [
+            "sdio"
+          ],
+          "bcmdhd361": [
+            "sdio"
+          ],
+          "bcmdhd591": [
+            "sdio"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-sl261x-core",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "sl261x",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "sl261x_core_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/sl261x_core_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/sl261x_core_klocwork_defconfig",
+      "source_defconfig_sha256": "661e2561ea74c50e7abb8d6638ad457520b236babf2ca2ca1a297825d51ffe94",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "n",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "n",
+        "PCI_MSI": "n",
+        "DMABUF_HEAPS_EXTRA": "n",
+        "SYNC_FILE": "n",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "524434ff5bd36a6d62d68138fc4e33040079b9f3de9ab7032baf7e3316b8803e",
+        "exported_defconfig_sha256": "6e6643623266d94f00a6b124261251e3171e0faedb9295438a7cb81132496338",
+        "reloaded_config_sha256": "524434ff5bd36a6d62d68138fc4e33040079b9f3de9ab7032baf7e3316b8803e",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 261,
+        "native_objects": 261,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "sdio"
+          ],
+          "bcmdhd103": [
+            "sdio"
+          ],
+          "bcmdhd361": [
+            "sdio"
+          ],
+          "bcmdhd591": [
+            "sdio"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-dolphin-sizelimit",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "dolphin",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "dolphin_sizelimit_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/dolphin_sizelimit_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/dolphin_sizelimit_klocwork_defconfig",
+      "source_defconfig_sha256": "38f46cd6d870defa855c9dc7297bcf1ce29be78f8275afe5eecace503ec95956",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "y",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "y",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "m",
+        "EVENT_TRACING": "n",
+        "FTRACE": "n",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "e43c1b5fecc01f247cc55f8bca412e2acf514dd9bf3bab621c1516014d38ade7",
+        "exported_defconfig_sha256": "4ae354d476c9e258a21d295178c35ee22a5201bedada284fb4cf58a587a64915",
+        "reloaded_config_sha256": "e43c1b5fecc01f247cc55f8bca412e2acf514dd9bf3bab621c1516014d38ade7",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 534,
+        "native_objects": 534,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ],
+          "bcmdhd103": [
+            "pcie"
+          ],
+          "bcmdhd591": [
+            "pcie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-platypus-sizelimit",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "platypus",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "platypus_sizelimit_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/platypus_sizelimit_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/platypus_sizelimit_klocwork_defconfig",
+      "source_defconfig_sha256": "86c1436f455a54e26693d385ecd3b2c702e25d13af8f99dc930d9b64a5c87694",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "y",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "y",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "n",
+        "FTRACE": "n",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "6e16a86aa07d9dfdcde79102d6e7dc61b0be6a284b67e14084d5520735a2c605",
+        "exported_defconfig_sha256": "c65833dfe0688ec3a9bb4343513b134ab642ca5dc004df7e971a656e546b9bd2",
+        "reloaded_config_sha256": "6e16a86aa07d9dfdcde79102d6e7dc61b0be6a284b67e14084d5520735a2c605",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 444,
+        "native_objects": 444,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ],
+          "bcmdhd103": [
+            "pcie"
+          ],
+          "bcmdhd591": [
+            "pcie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-myna2-sizelimit",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "myna2",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "myna2_sizelimit_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/myna2_sizelimit_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/myna2_sizelimit_klocwork_defconfig",
+      "source_defconfig_sha256": "41646fbda59a623455fb7d56c8fde5ad27c21c54f041433b793353cdba9b7b33",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "y",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "n",
+        "FTRACE": "n",
+        "PCI": "n",
+        "PCI_MSI": "n",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "4c0521e5341b2d8947044fc8223c8a041dae976e28983de1c8af0e1a61819209",
+        "exported_defconfig_sha256": "7f0d2e1721d18de56fb3ff4ed22de532cf759c160b9b3b6cdfda4ed03eb71482",
+        "reloaded_config_sha256": "4c0521e5341b2d8947044fc8223c8a041dae976e28983de1c8af0e1a61819209",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 417,
+        "native_objects": 417,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "sdio"
+          ],
+          "bcmdhd361": [
+            "sdio"
+          ],
+          "bcmdhd591": [
+            "sdio"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mainline-sl261x-sizelimit",
+      "group": "compatibility",
+      "family": "mainline",
+      "platform": "sl261x",
+      "kernel": "linux_6_12/main",
+      "source_defconfig": "sl261x_sizelimit_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/mainline/sl261x_sizelimit_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/mainline/sl261x_sizelimit_klocwork_defconfig",
+      "source_defconfig_sha256": "9fb0092949a5199b0a1b206fecf71e4f947300dc24ddcd595ae01754b4ced0e7",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "y",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "y",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "m",
+        "EVENT_TRACING": "n",
+        "FTRACE": "n",
+        "PCI": "n",
+        "PCI_MSI": "n",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "1dc39a7af41bf2f468771abd2295e7a4dd8825d1",
+          "drivers": "dab749ceba9b01686d30e14ab1353d92eea47277"
+        },
+        "config_sha256": "c96984a85852f0bfbedd1b636fa653daf9a55282f0dced94244d08d881c63dde",
+        "exported_defconfig_sha256": "09e26b73a2bd6e39e4e08147f890764a8c36f7a3afa86e5d3da15c2ce3d955ad",
+        "reloaded_config_sha256": "c96984a85852f0bfbedd1b636fa653daf9a55282f0dced94244d08d881c63dde",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 466,
+        "native_objects": 466,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "sdio"
+          ],
+          "bcmdhd103": [
+            "sdio"
+          ],
+          "bcmdhd361": [
+            "sdio"
+          ],
+          "bcmdhd591": [
+            "sdio"
+          ]
+        }
+      }
+    },
+    {
+      "id": "android-sdk-dolphin",
+      "group": "sdk",
+      "family": "android",
+      "platform": "dolphin",
+      "kernel": "linux_6_12/android",
+      "source_defconfig": "dolphin_a0_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/android/sdk_dolphin_a0_optee_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/android/sdk_dolphin_a0_optee_klocwork_defconfig",
+      "source_defconfig_sha256": "89e604c8ad4cb5c828da0c2f673706456ab1fa72b3bd1a8e318c48cc1fdfac88",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "y",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "y",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "b4d8258506f8eb5824446a6c0f70a3ed1db32dac",
+          "drivers": "16f46a4d781eff4f0f467e3813e6ad28481419bd"
+        },
+        "config_sha256": "61d9836ae3e4118778011723c44a99869d2291a61ce4192860cb52fe1f16a00c",
+        "exported_defconfig_sha256": "180b8dacee0f5ed5a238a3eb10ef42a50578b1361e3526e78353dc8f1f60e9c5",
+        "reloaded_config_sha256": "61d9836ae3e4118778011723c44a99869d2291a61ce4192860cb52fe1f16a00c",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 324,
+        "native_objects": 324,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "android-sdk-platypus",
+      "group": "sdk",
+      "family": "android",
+      "platform": "platypus",
+      "kernel": "linux_6_12/android",
+      "source_defconfig": "platypus_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/android/sdk_platypus_optee_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/android/sdk_platypus_optee_klocwork_defconfig",
+      "source_defconfig_sha256": "338293a53478dc02fb2601589362c9f510bb6abc1d58582445425445625cdfef",
+      "toolchain": "mainline-gcc",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "y",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "y",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "n",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "m",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "y",
+        "BCMDHD_SDIO": "n",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "m",
+        "BERLIN_VPU_AMP": "y",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "y",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "y"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "b4d8258506f8eb5824446a6c0f70a3ed1db32dac",
+          "drivers": "16f46a4d781eff4f0f467e3813e6ad28481419bd"
+        },
+        "config_sha256": "1991e4cd1693e570bd802b3d3bd72336135460d31cf8d6e6a71c05cc340e5b6c",
+        "exported_defconfig_sha256": "bb3130e553ac61e16b312e4b9d542ec99cb6f29079c7f94a192d59470944848d",
+        "reloaded_config_sha256": "1991e4cd1693e570bd802b3d3bd72336135460d31cf8d6e6a71c05cc340e5b6c",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 295,
+        "native_objects": 295,
+        "wireless_capture_buses": {
+          "bcmdhd": [
+            "pcie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "android-sdk-sl261x",
+      "group": "sdk",
+      "family": "android",
+      "platform": "sl261x",
+      "kernel": "linux_6_12/android",
+      "source_defconfig": "sl261x_b_defconfig",
+      "defconfig": "build/tools/klocwork/defconfigs/android/sdk_sl261x_b_optee_klocwork_defconfig",
+      "kbuild_defconfig": "../../../../../build/tools/klocwork/defconfigs/android/sdk_sl261x_b_optee_klocwork_defconfig",
+      "source_defconfig_sha256": "eaccce3bb922c4ef9b92c0657c845b06b1b4b9062758462b66058b0d0bd81baa",
+      "toolchain": "android-clang",
+      "make_overrides": {
+        "DEBUG": ""
+      },
+      "reference_config": {
+        "OPTEE": "y",
+        "BERLIN_TZD": "n",
+        "BERLIN_AVIO": "n",
+        "AVIO_DOLPHIN_A0": "n",
+        "AVIO_PLATYPUS": "n",
+        "AVIO_MYNA2": "n",
+        "AVIO_KLAMATH": "y",
+        "POWERVR_ROGUE": "n",
+        "POWERVR_ROGUE_WS": "n",
+        "MALI_MIDGARD": "n",
+        "MALI_CSF_SUPPORT": "n",
+        "BCMDHD_PCIE": "n",
+        "BCMDHD_SDIO": "y",
+        "BCMDHD_USB": "n",
+        "BCMDHD_WFB": "n",
+        "BERLIN_VPU": "n",
+        "BERLIN_VPU_AMP": "n",
+        "BERLIN_VPU_V4L2": "n",
+        "BERLIN_OVP": "n",
+        "BERLIN_OVP_V4L2": "n",
+        "SYNA_ISP": "n",
+        "EVENT_TRACING": "y",
+        "FTRACE": "y",
+        "PCI": "y",
+        "PCI_MSI": "y",
+        "DMABUF_HEAPS_EXTRA": "m",
+        "SYNC_FILE": "y",
+        "DRM_FBDEV_EMULATION": "n"
+      },
+      "validation": {
+        "image_modules_exit": 0,
+        "source_revisions": {
+          "kernel": "b4d8258506f8eb5824446a6c0f70a3ed1db32dac",
+          "drivers": "16f46a4d781eff4f0f467e3813e6ad28481419bd"
+        },
+        "config_sha256": "8c95a117f2186097ca6c1cf9fe2ae7266d32c2a8574a51231ac2e6bd31269512",
+        "exported_defconfig_sha256": "3eb23ddd54dc13cb1bfa619e3e7454700cc6726820ee08dfeb23e93da031d4fb",
+        "reloaded_config_sha256": "8c95a117f2186097ca6c1cf9fe2ae7266d32c2a8574a51231ac2e6bd31269512",
+        "reloaded_symbol_differences": 0,
+        "captured_sources": 77,
+        "native_objects": 77,
+        "wireless_capture_buses": {
+          "bcmdhd361": [
+            "sdio"
+          ]
+        }
+      }
+    }
+  ],
+  "recommended_profile_ids": [
+    "mainline-dolphin",
+    "mainline-platypus",
+    "mainline-myna2",
+    "mainline-sl261x",
+    "android-dolphin",
+    "android-platypus",
+    "android-sl261x",
+    "android-sdk-dolphin",
+    "android-sdk-platypus",
+    "mainline-dolphin-sizelimit",
+    "mainline-myna2-core",
+    "mainline-myna2-sizelimit",
+    "mainline-platypus-core",
+    "mainline-platypus-sizelimit",
+    "mainline-sl261x-core",
+    "mainline-sl261x-sizelimit"
+  ],
+  "matrix_audit": {
+    "date": "2026-10-16",
+    "source_paths": 1015,
+    "extra_source_config_states": 35311,
+    "method": "Compare (kernel family, platform and compiler family, compiled source path, referenced CONFIG symbol, resolved value) tuples from native Kbuild .cmd dependencies. This is a configuration sampling proxy, not preprocessor branch, runtime, or analyzer coverage. The minimum is relative to the tested additional candidates and seven fixed coverage jobs.",
+    "minimum_extension_ids": [
+      "android-sdk-dolphin",
+      "android-sdk-platypus",
+      "mainline-dolphin-sizelimit",
+      "mainline-myna2-core",
+      "mainline-myna2-sizelimit",
+      "mainline-platypus-core",
+      "mainline-platypus-sizelimit",
+      "mainline-sl261x-core",
+      "mainline-sl261x-sizelimit"
+    ],
+    "alternative_profiles": "The other catalog profiles are also build-validated and may be rotated for product fidelity.",
+    "source_paths_before_peripheral_refresh": 1014,
+    "extra_source_config_states_note": "Original pre-peripheral audit measurement; state tuples and the minimum profile search were not recomputed after the two-source Myna2 refresh.",
+    "peripheral_refresh": {
+      "profile": "mainline-myna2",
+      "additional_source_paths": [
+        "drivers/synaptics/input/misc/forcemute.c",
+        "drivers/synaptics/soc/berlin/modules/smartcard/scrd.c"
+      ],
+      "remaining_raw": 435,
+      "remaining_common_scope": 337,
+      "evidence": "2026-10-16-peripheral-options/fixed/report.md"
+    },
+    "historical_union_after_peripheral_additions": 1022,
+    "debug_accounting_correction": {
+      "sources": [
+        "drivers/synaptics/soc/berlin/modules/rogue/src/client_htbuffer_direct_bridge.c",
+        "drivers/synaptics/soc/berlin/modules/rogue/src/htb_debug.c",
+        "drivers/synaptics/soc/berlin/modules/rogue/src/htbserver.c",
+        "drivers/synaptics/soc/berlin/modules/rogue/src/htbuffer.c",
+        "drivers/synaptics/soc/berlin/modules/rogue/src/rgxkicksync.c",
+        "drivers/synaptics/soc/berlin/modules/rogue/src/server_htbuffer_bridge.c",
+        "drivers/synaptics/soc/berlin/modules/rogue/src/server_rgxkicksync_bridge.c"
+      ],
+      "reason": "The earlier stock Android capture commands did not explicitly set DEBUG; explicit DEBUG= in current guidance omits these Rogue conditional objects. Historical effective DEBUG was not recorded.",
+      "android_dolphin_base_count": 330,
+      "android_platypus_base_count": 324,
+      "platypus_count_method": "Derived by subtracting the same seven DEBUG-only objects from historical capture; not a fresh full Platypus build."
+    },
+    "bluetooth_refresh": {
+      "profile": "mainline-myna2",
+      "additional_source_path": "drivers/synaptics/soc/berlin/modules/bluetooth/bt_device.c",
+      "remaining_raw": 434,
+      "remaining_common_scope": 336,
+      "evidence": "2026-10-16-peripheral-options/bluetooth-fixed/report.md"
+    },
+    "audio_refresh": {
+      "profile": "mainline-myna2",
+      "additional_source_paths": [
+        "drivers/synaptics/sound/soc/syna/dclass.c",
+        "drivers/synaptics/sound/soc/syna/drt.c"
+      ],
+      "remaining_raw": 432,
+      "remaining_common_scope": 334,
+      "evidence": "2026-10-16-peripheral-options/audio-fixed-v2/report.md"
+    },
+    "ptrack_refresh": {
+      "profile": "mainline-myna2",
+      "additional_source_path": "drivers/synaptics/sound/soc/syna/ptrack.c",
+      "remaining_raw": 431,
+      "remaining_common_scope": 333,
+      "evidence": "2026-10-16-peripheral-options/ptrack-fixed-v3/report.md"
+    },
+    "gpio_reset_refresh": {
+      "profile": "mainline-myna2",
+      "additional_source_path": "drivers/synaptics/reset/gpio-reset.c",
+      "remaining_raw": 430,
+      "remaining_common_scope": 332,
+      "evidence": "2026-10-16-peripheral-options/reset-fixed/report.md"
+    },
+    "ft5x06_refresh": {
+      "profile": "mainline-myna2",
+      "additional_source_path": "drivers/synaptics/input/touchscreen/ft5x06/ft5x06_ts.c",
+      "remaining_raw": 429,
+      "remaining_common_scope": 331,
+      "evidence": "2026-10-16-peripheral-options/ft5x06-fixed-v3/report.md"
+    }
+  },
+  "common_make_variables": {
+    "ARCH": "arm64",
+    "KBUILD_ABS_SRCTREE": "1",
+    "DEBUG": ""
+  },
+  "make_targets": [
+    "defconfig",
+    "Image",
+    "modules"
+  ],
+  "fresh_output_required": true,
+  "scope_accounting": {
+    "common_excluded_prefixes": [
+      "drivers/synaptics/gpu/arm/mali/",
+      "drivers/synaptics/gpu/vivante/"
+    ],
+    "common_excluded_sources": [
+      "drivers/synaptics/net/wireless/bcmdhd591/dbus_usb.c",
+      "drivers/synaptics/net/wireless/bcmdhd591/dbus_usb_linux.c",
+      "drivers/synaptics/phy/synaptics/phy-berlin-sata.c"
+    ],
+    "note": "Source-inventory accounting only. Do not disable Kconfig dependencies to implement scope exclusions. TZD is not a global exclusion across Android and mainline.",
+    "sata_scope_decision": {
+      "date": "2026-10-20",
+      "reason": "SATA is unsupported on current chips.",
+      "disabled_symbols": [
+        "PHY_BERLIN_SATA"
+      ],
+      "historically_captured_sources_removed": [
+        "drivers/synaptics/phy/synaptics/phy-berlin-sata.c"
+      ],
+      "projected_captured_in_scope": 1014,
+      "projected_in_scope_inventory": 1345,
+      "projected_remaining_common_scope": 331,
+      "note": "Derived from the historical 1015-source union; not a fresh build/capture result."
+    }
+  }
+}

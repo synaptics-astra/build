@@ -67,12 +67,26 @@ config ATF_DEBUG
 	bool "Enable ATF Debug"
 	default n
 
+config OPTEE_TAG
+	string "OP-TEE release tag"
+	default "4.5.0"
+	help
+		GitHub release tag used by the standalone OP-TEE related builds.
+
 config OPTEE_OS
 	bool "OPTEE OS"
-	default n
+	default y
 
 config OPTEE_DEBUG
 	bool "Enable OPTEE Debug"
+	default n
+
+config OPTEE_RPMB_FS
+	bool "Enable OPTEE RPMB FS"
+	default n
+
+config OPTEE_RPMB_WRITE_KEY
+	bool "Enable OPTEE RPMB Key write"
 	default n
 
 config OPTEE_SAMPLE

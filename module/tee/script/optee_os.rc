@@ -1,0 +1,114 @@
+CROSS_COMPILE="${CONFIG_TOOLCHAIN_TEE}"
+
+. build/security.rc
+BUILD_OPTIONS="PLATFORM=synaptics \
+		CFG_TEE_BENCHMARK=n \
+		CFG_ENCRYPT_TA=n  \
+		E_ta_arm64=${CROSS_COMPILE} \
+		CFG_CONCURRENT_SINGLE_INSTANCE_TA=y \
+		CFG_HWRNG_PTA=y CFG_HWRNG_QUALITY=1024 \
+		CFG_CORE_ASLR=y \
+		CFG_TEE_CORE_LOG_LEVEL=2"
+
+if [ "is${CONFIG_TOOLCHAIN_TA32}" != "is" ]; then
+	BUILD_OPTIONS="${BUILD_OPTIONS} E_ta_arm32=${CONFIG_TOOLCHAIN_TA32}"
+fi
+
+if [ "is${syna_chip_name}" = "isdolphin" ];then
+	tz_cfg_dir=${CONFIG_SYNA_SDK_PATH}/tee/tee/products/${syna_chip_name}/genx/${CONFIG_TZK_MEM_LAYOUT}/
+else
+	tz_cfg_dir=${CONFIG_SYNA_SDK_PATH}/tee/tee/products/${syna_chip_name}/${CONFIG_TZK_MEM_LAYOUT}/
+fi
+optee_dev_dir=${CONFIG_SYNA_SDK_PATH}/tee/optee_dev
+early_ta_dir=${optee_dev_dir}/early_ta/${syna_chip_name}
+tz_bin_dir=${CONFIG_SYNA_SDK_PATH}/tee/tee/build/image/prebuilts/genx/${syna_chip_name}/${syna_chip_rev}
+opt_tzk_outdir_intermediate=${opt_tzk_outdir_release}/intermediate/${syna_chip_name}
+B=${opt_tzk_outdir_intermediate}
+optee_tag=${CONFIG_OPTEE_TAG:-4.5.0}
+os_build_dir=${optee_dev_dir}/optee_os_${optee_tag}
+ta_dev_kit_dir64=${optee_dev_dir}/${optee_tag}/${syna_chip_name}/export-ta_arm64
+ta_dev_kit_dir32=${optee_dev_dir}/${optee_tag}/${syna_chip_name}/export-ta_arm32
+out_bin=${optee_dev_dir}/${optee_tag}/${syna_chip_name}/tz2_op_en.bin
+
+if [ -f ${out_bin} ];then
+	cp -av ${out_bin} ${tz_bin_dir}/tz2_op_en.bin
+fi
+if [ ! -d ${os_build_dir} ];then
+	echo "Warning: ${os_build_dir} is not exist"
+	return
+fi
+
+if [ $clean -eq 1 ]; then
+	rm -rf ${B}
+fi
+if [ -d ${early_ta_dir} ];then
+	EARLY_SYNA_TA="`ls ${early_ta_dir}/*.stripped.elf`"
+	EARLY_SYNA_TA=`echo ${EARLY_SYNA_TA}`
+    export EARLY_TA_PATHS="${EARLY_SYNA_TA}"
+	BUILD_OPTIONS="${BUILD_OPTIONS} CFG_EARLY_TA=y"
+fi
+
+if [ -f "${tz_cfg_dir}/mr_config" ];then
+	secure_base="$(awk '/\<Secure\>/{print $2}' ${tz_cfg_dir}/mr_config)"
+	secure_size="$(awk '/\<Secure\>/{print $3}' ${tz_cfg_dir}/mr_config)"
+	echo "#######SDP BASE:${secure_base}####"
+	echo "#######SDP size:${secure_size}####"
+	if [ -z "${secure_base}" ] ||  [ -z "${secure_size}" ]; then
+		BUILD_OPTIONS="${BUILD_OPTIONS} CFG_SECURE_DATA_PATH=n"
+	else
+		BUILD_OPTIONS="${BUILD_OPTIONS} CFG_SECURE_DATA_PATH=y CFG_TEE_SDP_MEM_BASE=${secure_base} CFG_TEE_SDP_MEM_SIZE=${secure_size}"
+	fi
+fi
+
+if [ "is${CONFIG_OPTEE_DEBUG}" = "isy" ];then
+	BUILD_OPTIONS="${BUILD_OPTIONS} CFG_TEE_CORE_LOG_LEVEL=4 DEBUG=y CFG_WITH_STATS=y CFG_TA_STATS=y"
+fi
+
+if [ "is${CONFIG_OPTEE_RPMB_FS}" = "isy" ];then
+	BUILD_OPTIONS="${BUILD_OPTIONS} CFG_RPMB_FS=y"
+fi
+
+if [ "is${CONFIG_OPTEE_RPMB_WRITE_KEY}" = "isy" ];then
+	BUILD_OPTIONS="${BUILD_OPTIONS} CFG_RPMB_WRITE_KEY=y"
+fi
+
+echo "########${BUILD_OPTIONS}########"
+make -C ${os_build_dir} PLATFORM_FLAVOR=${syna_chip_name} ${BUILD_OPTIONS} O=${B}
+
+if [ -d ${opt_tzk_outdir_intermediate}/export-ta_arm64 ]; then
+	rm -rf  ${ta_dev_kit_dir64}
+	cp ${opt_tzk_outdir_intermediate}/export-ta_arm64 ${ta_dev_kit_dir64} -a
+	ta_dev_kit_dir=${ta_dev_kit_dir64}
+fi
+
+if [ -d ${opt_tzk_outdir_intermediate}/export-ta_arm32 ]; then
+	rm -rf  ${ta_dev_kit_dir32}
+	cp ${opt_tzk_outdir_intermediate}/export-ta_arm32 ${ta_dev_kit_dir32}/ -a
+	ta_dev_kit_dir=${ta_dev_kit_dir32}
+fi
+
+# Prepare tzk_extra.bin
+prod_image_flag=0x00000000
+destination_addr=0x00160000
+img_type="TZ_KERNEL"
+
+if [ "is${CONFIG_GENX_MCU}" = "isy" ]; then
+	tool_version="genx_v3"
+else
+	tool_version="genx"
+fi
+
+${security_tools_path}/in_extras.py $img_type  ${B}/tzk_extras.bin ${prod_image_flag} ${destination_addr}
+in_bin=${opt_tzk_outdir_intermediate}/core/tee-pager_v2.bin
+${security_tools_path}/gen_x_secure_image \
+				--chip-name=${syna_chip_name} \
+				--chip-rev=${syna_chip_rev} \
+				--img_type=${img_type} \
+				--key_type="ree" \
+				--length=0x0 --extras=${B}/tzk_extras.bin \
+				--workdir-security-tools=${security_tools_path} \
+				--workdir-security-keys=${security_keys_path} \
+				--tool-version=${tool_version} \
+				--in_payload=${in_bin} \
+				--out_store=${out_bin}
+cp -av ${out_bin} ${tz_bin_dir}/tz2_op_en.bin

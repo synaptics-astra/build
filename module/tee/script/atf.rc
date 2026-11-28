@@ -1,0 +1,78 @@
+CROSS_COMPILE="${CONFIG_TOOLCHAIN_TEE}"
+
+. build/security.rc
+
+optee_dev_dir=${CONFIG_SYNA_SDK_PATH}/tee/optee_dev/
+tz_bin_dir=${CONFIG_SYNA_SDK_PATH}/tee/tee/build/image/prebuilts/genx/${syna_chip_name}/${syna_chip_rev}
+tz_cfg_dir=${CONFIG_SYNA_SDK_PATH}/tee/tee/products/${syna_chip_name}/${CONFIG_TZK_MEM_LAYOUT}/
+os_build_dir=${optee_dev_dir}/arm-trusted-firmware
+opt_tzk_outdir_intermediate=${opt_tzk_outdir_release}/intermediate/atf/
+B=${opt_tzk_outdir_intermediate}/
+
+if [ ! -d ${os_build_dir} ];then
+	echo "Warning: ${os_build_dir} is not exist"
+	return
+fi
+
+if [ $clean -eq 1 ]; then
+	rm -rf ${B}
+fi
+
+BUILD_OPTIONS="PLAT=berlin TARGET_SOC=${syna_chip_name} SPD=opteed CROSS_COMPILE=${CROSS_COMPILE} SYNA_GENX=1"
+mkdir -pv ${B}
+in_bin=${B}/berlin/${syna_chip_name}/release/bl31.bin
+
+if [ "is${CONFIG_ATF_DEBUG}" = "isy" ];then
+	BUILD_OPTIONS="${BUILD_OPTIONS}  DEBUG=1 LOG_LEVEL=50"
+	in_bin=${B}/berlin/${syna_chip_name}/debug/bl31.bin
+fi
+
+if [ -f "${tz_cfg_dir}/config" ];then
+	bl31_base="$(awk '/TZK_TEXT_START/{print $3}' ${tz_cfg_dir}/config)"
+	destination_addr=${bl31_base}
+	f=${os_build_dir}/plat/syna/berlin/include/soc/${syna_chip_name}/berlin_def.h
+	sed "s/BERLIN_TZDRAM_BASE[[:space:]]*0x[0-9a-fA-F]\+/BERLIN_TZDRAM_BASE\t\t\t\t$destination_addr/g" -i ${f}
+	cat $f|grep BERLIN_TZDRAM_BASE
+
+	f=${os_build_dir}/plat/syna/berlin/include/platform_def.h
+	bl32_bp_base="$(awk '/TZK_BOOT_PARAM_START/{print $3}' ${tz_cfg_dir}/config)"
+	bl33_base=$(awk '/bootloader/{print $2}' ${tz_cfg_dir}/mr_config)
+	sed "s/BL33_BASE[[:space:]]*0x[0-9a-fA-F]\+/BL33_BASE\t\t\t$bl33_base/g" -i ${f}
+	sed "s/BL32_BOOT_PARAM[[:space:]]*0x[0-9a-fA-F]\+/BL32_BOOT_PARAM\t\t$bl32_bp_base/g" -i ${f}
+	if [ "is${CONFIG_TEE_OS}" = "isn" ];then
+		sed "s/BL32_BASE.*/BL32_BASE\t\t\t0/g" -i ${f}
+	fi
+	cat $f|grep BL33_BASE
+	cat $f|grep BL32_BASE
+	cat $f|grep BL32_BOOT_PARAM
+else
+	destination_addr=0x00120000
+fi
+echo "###${BUILD_OPTIONS}##"
+make -C ${os_build_dir} BUILD_BASE=${B} ${BUILD_OPTIONS} clean
+make -C ${os_build_dir} BUILD_BASE=${B} ${BUILD_OPTIONS}
+
+
+# Prepare tzk_extra.bin
+prod_image_flag=0x00000000
+img_type="ATF"
+
+if [ "is${CONFIG_GENX_MCU}" = "isy" ]; then
+	tool_version="genx_v3"
+else
+	tool_version="genx"
+fi
+
+${security_tools_path}/in_extras.py $img_type  ${B}/atf_extras.bin ${prod_image_flag} ${destination_addr}
+out_bin=${tz_bin_dir}/tz1_op_en.bin
+${security_tools_path}/gen_x_secure_image \
+				--chip-name=${syna_chip_name} \
+				--chip-rev=${syna_chip_rev} \
+				--img_type=${img_type} \
+				--key_type="ree" \
+				--length=0x0 --extras=${B}/atf_extras.bin \
+				--workdir-security-tools=${security_tools_path} \
+				--workdir-security-keys=${security_keys_path} \
+				--tool-version=${tool_version} \
+				--in_payload=${in_bin} \
+				--out_store=${out_bin}
